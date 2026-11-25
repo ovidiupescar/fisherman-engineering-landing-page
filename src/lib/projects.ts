@@ -18,7 +18,7 @@ export const projects: Project[] = [
         subtitle: 'An open-source exploration of cognitive robotics and human-machine interaction.',
         status: 'Open Source',
         domain: 'Robotics & Autonomous Systems',
-        description: 'Hosted under the ovidiupescar GitHub account and released under the MIT license, this software stack explores voice-based human-robot interaction through onboard processing, contextual information and robotics integration.',
+        description: 'Fisherman Engineering developed this MIT-licensed software stack to explore voice-based human-robot interaction through onboard processing, contextual information and robotics integration.',
         tags: ['ROS 2', 'Edge AI', 'Human-Robot Interaction', 'Cognitive Robotics'],
         technicalDetails: [
             'Jetson-side ROS 2 packages cover audio capture and playback, as well as Romanian and English speech synthesis.',

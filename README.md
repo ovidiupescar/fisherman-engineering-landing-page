@@ -2,7 +2,7 @@
 
 Public website for Fisherman Engineering SRL, an independent Romanian engineering and technology innovation company.
 
-The site presents engineering capabilities, research interests, collaboration opportunities, company information and the public Human-Robot Interface project. It uses Astro and Tailwind CSS and builds to static files in `dist/`.
+The site presents engineering capabilities, research interests, collaboration opportunities, company information and the company’s open-source Human-Robot Interface project. It uses Astro and Tailwind CSS and builds to static files in `dist/`.
 
 ## Local development
 
