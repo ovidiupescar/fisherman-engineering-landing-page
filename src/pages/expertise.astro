@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { capabilities } from '../lib/capabilities';
+---
+
+<Layout
+    title="Engineering Expertise | Fisherman Engineering"
+    description="Engineering consultancy and technical capabilities in functional safety, software and systems engineering, robotics, applied AI and technical project management."
+>
+    <PageIntro title="Engineering expertise">
+        <p>We support engineering teams with safety analysis, systems and software development, robotics integration, AI governance and technical coordination. We shape the scope around each project’s engineering needs.</p>
+    </PageIntro>
+
+    <div class="site-container section-spacing">
+        <div class="grid items-start gap-5 md:grid-cols-2">
+            {capabilities.map(({ id, title, summary, items }) => (
+                <section id={id} class="scroll-mt-6 rounded-lg border border-border-mist bg-white p-6 sm:p-8">
+                    <div class="mb-4 h-0.5 w-8 rounded-full bg-orange" aria-hidden="true"></div>
+                    <h2 class="font-heading text-xl font-semibold text-navy">{title}</h2>
+                    <p class="mt-3 text-steel leading-relaxed">{summary}</p>
+                    <ul class="mt-4 pl-5 list-disc space-y-2 marker:text-[#a84400] text-steel leading-relaxed">
+                        {items.map((item) => <li>{item}</li>)}
+                    </ul>
+                </section>
+            ))}
+        </div>
+        <a href="/contact" class="mt-8 button button-primary">Discuss an engineering need</a>
+    </div>
+</Layout>

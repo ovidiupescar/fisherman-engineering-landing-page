@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { mailto } from '../lib/site';
+
+const collaborationAreas = [
+    'European and regional research and innovation projects',
+    'Collaborative research and experimental development',
+    'Industrial pilots, technology validation and demonstration',
+    'Open-source technology initiatives',
+    'Engineering consultancy',
+];
+
+const contributions = [
+    'Systems and software engineering',
+    'Functional safety, risk analysis, safety requirements and assurance',
+    'Applied AI and intelligent automation',
+    'Robotics software and integration',
+    'Verification and validation',
+    'Technical documentation',
+    'Prototype development',
+];
+
+const programmes = [
+    {
+        name: 'Horizon Europe',
+        href: 'https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en',
+    },
+    {
+        name: 'Eurostars',
+        href: 'https://uefiscdi.gov.ro/european-partnership-on-innovative-smes',
+    },
+    {
+        name: 'Digital Europe',
+        href: 'https://digital-strategy.ec.europa.eu/en/activities/digital-programme',
+    },
+    {
+        name: 'Financial Support to Third Parties (cascade funding)',
+        href: 'https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/guidance_fstp-good-practices_en.pdf',
+    },
+];
+---
+
+<Layout
+    title="Research & Industrial Collaboration | Fisherman Engineering"
+    description="Discuss engineering consultancy, collaborative R&D, industrial pilots and European research collaboration with Fisherman Engineering."
+>
+    <PageIntro title="Research & Industrial Collaboration">
+        <p>Fisherman Engineering welcomes opportunities to work with companies, universities, research institutions and technology organizations on applied AI, robotics, autonomous systems and safety-critical engineering.</p>
+    </PageIntro>
+
+    <div class="site-container section-spacing grid gap-6 md:grid-cols-2">
+        <section class="rounded-lg border border-border-mist bg-white p-6 sm:p-8">
+            <h2 class="font-heading font-semibold text-2xl text-navy mb-4">Collaboration areas</h2>
+            <ul class="list-disc marker:text-[#a84400] pl-5 space-y-2 text-steel leading-relaxed">
+                {collaborationAreas.map((area) => <li>{area}</li>)}
+            </ul>
+        </section>
+        <section class="rounded-lg border border-border-mist bg-white p-6 sm:p-8">
+            <h2 class="font-heading font-semibold text-2xl text-navy mb-4">Potential technical contributions</h2>
+            <ul class="list-disc marker:text-[#a84400] pl-5 space-y-2 text-steel leading-relaxed">
+                {contributions.map((contribution) => <li>{contribution}</li>)}
+            </ul>
+        </section>
+    </div>
+
+    <section class="border-y border-border-mist bg-white">
+        <div class="site-container section-spacing grid gap-6 md:grid-cols-2 lg:gap-14">
+            <div>
+                <h2 class="section-title text-navy">European innovation ecosystem</h2>
+                <p class="mt-4 max-w-prose text-steel leading-relaxed">We’re interested in discussing potential joint work through European and regional research and innovation initiatives.</p>
+            </div>
+            <ul class="divide-y divide-border-mist border-y border-border-mist">
+                {programmes.map(({ name, href }) => (
+                    <li class="py-3"><a href={href} class="text-link">{name}</a></li>
+                ))}
+                <li class="py-3 text-steel">Regional innovation programmes and industrial research initiatives</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="bg-navy text-white">
+        <div class="site-container section-spacing flex flex-wrap items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <h2 class="section-title">Discuss a potential collaboration</h2>
+                <p class="mt-4 text-tech/85 leading-relaxed">Tell us about your project, research question or technical challenge and where you think we could contribute.</p>
+            </div>
+            <a href={mailto('Research or industrial collaboration')} class="button button-primary">Email us about collaboration</a>
+        </div>
+    </section>
+</Layout>

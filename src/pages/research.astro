@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CollaborationCTA from '../components/CollaborationCTA.astro';
+
+const interests = [
+    {
+        title: 'Trustworthy AI & AI Assurance',
+        text: 'Exploring methods to evaluate, verify and assure AI-enabled systems in industrial and safety-relevant environments.',
+    },
+    {
+        title: 'Cognitive Robotics & Human-Robot Interaction',
+        text: 'Exploring natural interaction, contextual reasoning and ways for people and robotic systems to work together.',
+    },
+    {
+        title: 'Edge AI & Autonomous Systems',
+        text: 'Investigating onboard and embedded intelligence, and how distributed computing could support autonomous machines.',
+    },
+    {
+        title: 'AI-Assisted Engineering',
+        text: 'Exploring intelligent tools and agents for requirements engineering, verification, validation, technical documentation and engineering knowledge management.',
+    },
+    {
+        title: 'Industrial Safety & Intelligent Automation',
+        text: 'Investigating machine safety, risk assessment and ways to integrate intelligent technologies into industrial environments.',
+    },
+    {
+        title: 'Knowledge-Driven Intelligent Systems',
+        text: 'Exploring knowledge graphs, contextual reasoning, persistent memory and agents that work with domain-specific knowledge.',
+    },
+];
+---
+
+<Layout
+    title="Research & Innovation | Fisherman Engineering"
+    description="Explore Fisherman Engineering’s research interests in trustworthy AI, cognitive robotics, edge AI, engineering automation and industrial safety."
+>
+    <PageIntro title="Research & Innovation">
+        <p>Fisherman Engineering explores emerging technologies at the intersection of artificial intelligence, robotics and safety-critical systems. Our interests start with practical engineering challenges in industrial systems.</p>
+    </PageIntro>
+
+    <section class="site-container section-spacing">
+        <h2 class="section-title text-navy mb-3">Research interests</h2>
+        <p class="max-w-prose mb-7 text-steel leading-relaxed">These are areas we want to investigate through experimental development and collaboration with research and industrial partners.</p>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {interests.map(({ title, text }) => (
+                <li class="rounded-lg border border-border-mist bg-white p-6">
+                    <h3 class="font-heading text-lg font-semibold text-navy mb-3">{title}</h3>
+                    <p class="text-steel leading-relaxed">{text}</p>
+                </li>
+            ))}
+        </ul>
+        <a href="/projects" class="mt-7 inline-block text-link">Explore the Human-Robot Interface project</a>
+    </section>
+
+    <CollaborationCTA />
+</Layout>

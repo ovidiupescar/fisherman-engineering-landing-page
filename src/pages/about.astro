@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { EMAIL, LINKEDIN, mailto } from '../lib/site';
+---
+
+<Layout
+    title="About Fisherman Engineering | Independent Romanian Engineering Company"
+    description="Fisherman Engineering SRL is an independent Romanian engineering and technology innovation company established in 2017."
+>
+    <PageIntro title="About Fisherman Engineering">
+        <p>Fisherman Engineering is an independent Romanian engineering and technology innovation company established in 2017.</p>
+        <p>We build on experience in automotive engineering, functional safety, software development and applied AI to address engineering challenges in increasingly intelligent, autonomous and interconnected systems.</p>
+    </PageIntro>
+
+    <div class="site-container section-spacing">
+        <div class="grid gap-6 md:grid-cols-2 mb-12 lg:mb-16">
+            <section class="rounded-lg border border-border-mist bg-white p-6 sm:p-8">
+                <h2 class="section-title text-navy">Mission</h2>
+                <p class="mt-4 text-steel leading-relaxed">Contribute to safe, reliable and intelligent systems through engineering expertise, applied research and innovation.</p>
+            </section>
+            <section class="rounded-lg border border-border-mist bg-white p-6 sm:p-8">
+                <h2 class="section-title text-navy">Vision</h2>
+                <p class="mt-4 text-steel leading-relaxed">A future where teams can develop and deploy AI, robotics and autonomous technologies with greater confidence in how those systems work.</p>
+            </section>
+        </div>
+
+        <div class="grid gap-10 md:grid-cols-2 lg:gap-16">
+            <section id="leadership" class="scroll-mt-6">
+                <h2 class="section-title text-navy">Engineering leadership</h2>
+                <h3 class="mt-5 font-heading font-semibold text-navy text-lg">Ovidiu Pescar</h3>
+                <p class="mt-1 text-steel">Founder and engineering consultant</p>
+                <p class="mt-4 text-steel leading-relaxed">Ovidiu’s engineering background spans embedded software, systems architecture, functional safety and technical project leadership.</p>
+                <a href={LINKEDIN} class="mt-5 inline-block text-link">Ovidiu Pescar on LinkedIn</a>
+            </section>
+
+            <section>
+                <h2 class="section-title text-navy">Company information</h2>
+                <dl class="mt-5 divide-y divide-border-mist text-steel">
+                    <div class="grid grid-cols-[7rem_1fr] gap-3 py-3">
+                        <dt class="font-semibold text-navy">Legal name</dt>
+                        <dd>Fisherman Engineering SRL</dd>
+                    </div>
+                    <div class="grid grid-cols-[7rem_1fr] gap-3 py-3">
+                        <dt class="font-semibold text-navy">Country</dt>
+                        <dd>Romania</dd>
+                    </div>
+                    <div class="grid grid-cols-[7rem_1fr] gap-3 py-3">
+                        <dt class="font-semibold text-navy">Established</dt>
+                        <dd>2017</dd>
+                    </div>
+                    <div class="grid grid-cols-[7rem_1fr] gap-3 py-3">
+                        <dt class="font-semibold text-navy">Business email</dt>
+                        <dd class="[overflow-wrap:anywhere]"><a href={mailto()} class="text-link">{EMAIL}</a></dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+    </div>
+</Layout>

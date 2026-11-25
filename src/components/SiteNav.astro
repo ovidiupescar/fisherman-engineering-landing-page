@@ -1,26 +1,149 @@
 ---
-import { EMAIL } from '../lib/site';
+import { links } from '../lib/site';
 
-const links = [
-    { href: '/#services', label: 'Services' },
-    { href: '/#ai-transformation', label: 'AI Transformation' },
-    { href: '/#leadership', label: 'Leadership' },
-    { href: '/#projects', label: 'Projects' },
-];
+interface Props {
+    path: string;
+}
+
+const { path } = Astro.props;
 ---
 
-<nav class="border-b border-border-mist sticky top-0 z-50 bg-offwhite/85 backdrop-blur-md" aria-label="Main">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="/" class="flex items-center" aria-label="Fisherman Engineering home">
-            <img src="/fe-wordmark.png" alt="Fisherman Engineering" class="h-6 w-auto" />
+<header class="site-header border-b border-border-mist bg-cool-white">
+    <div class="site-container header-grid">
+        <a href="/" class="brand-link justify-self-start" aria-label="Fisherman Engineering home">
+            <img src="/fe-wordmark.webp" alt="Fisherman Engineering" width="440" height="111" class="w-44 h-auto" />
         </a>
-        <div class="flex items-center gap-8">
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-steel">
-                {links.map((l) => <a href={l.href} class="hover:text-navy transition-colors">{l.label}</a>)}
-            </div>
-            <a href={`mailto:${EMAIL}`} class="text-sm font-semibold text-white bg-orange px-4 py-2 rounded-md hover:bg-orange/90 transition-colors">
-                Get in Touch
-            </a>
-        </div>
+        <details class="site-menu">
+            <summary class="menu-toggle" aria-controls="main-navigation">
+                Menu
+                <span aria-hidden="true"></span>
+            </summary>
+        </details>
+        <nav id="main-navigation" aria-label="Main" class="site-nav">
+            <ul>
+                {links.map(({ href, label }) => (
+                    <li>
+                        <a
+                            href={href}
+                            aria-current={path === href ? 'page' : undefined}
+                            class:list={['nav-link', { 'nav-contact': href === '/contact' }]}
+                        >{label}</a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
     </div>
-</nav>
+</header>
+
+<style>
+    .header-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: .75rem;
+        align-items: center;
+        min-height: 4.625rem;
+    }
+
+    .brand-link {
+        display: block;
+        max-width: 100%;
+        margin-block: .75rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .625rem .75rem;
+        border: 1px solid var(--color-border-mist);
+        border-radius: var(--radius-sm);
+        color: var(--color-navy);
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .menu-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .menu-toggle span {
+        width: .4rem;
+        height: .4rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+    }
+
+    .site-menu[open] span {
+        transform: translateY(2px) rotate(225deg);
+    }
+
+    .site-nav {
+        display: none;
+        grid-column: 1 / -1;
+        padding-block: .5rem 1rem;
+        border-top: 1px solid var(--color-border-mist);
+    }
+
+    .site-menu[open] + .site-nav {
+        display: block;
+    }
+
+    .site-nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+    }
+
+    .nav-link {
+        display: block;
+        padding: .625rem .75rem;
+        border-radius: var(--radius-sm);
+        color: var(--color-steel);
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+        color: var(--color-navy);
+        background: var(--color-tech);
+    }
+
+    .nav-contact,
+    .nav-contact[aria-current="page"] {
+        color: var(--color-ink);
+        background: var(--color-orange);
+    }
+
+    .nav-contact:hover {
+        background: #ff8d3f;
+    }
+
+    .nav-contact[aria-current="page"] {
+        box-shadow: inset 0 0 0 2px var(--color-navy);
+    }
+
+    @media (min-width: 64rem) {
+        .site-menu {
+            display: none;
+        }
+
+        .site-nav {
+            display: block;
+            grid-column: auto;
+            padding: 0;
+            border-top: 0;
+        }
+
+        .site-nav ul {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .nav-contact {
+            margin-left: .5rem;
+        }
+    }
+</style>

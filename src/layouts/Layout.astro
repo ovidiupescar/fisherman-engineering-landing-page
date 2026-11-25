@@ -1,47 +1,58 @@
 ---
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { EMAIL } from '../lib/site';
+import '../styles/global.css';
+
 interface Props {
-	title: string;
-    description?: string;
-    image?: string;
-    imageAlt?: string;
+    title: string;
+    description: string;
 }
 
-const {
-    title,
-    description = "Functional safety, systems engineering, embedded software, robotics safety, and AI transformation consulting for complex engineering environments.",
-    image = '/fe-logo-stacked.png',
-    imageAlt = 'Fisherman Engineering',
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
-const wide = image !== '/fe-logo-stacked.png';
-import '../styles/global.css';
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL('/fe-logo-stacked.png', Astro.site);
+const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Fisherman Engineering',
+    legalName: 'Fisherman Engineering SRL',
+    url: Astro.site?.href,
+    logo: ogImage.href,
+    email: EMAIL,
+};
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="canonical" href={canonical} />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Fisherman Engineering" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
-		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:alt" content={imageAlt} />
-		<meta name="twitter:card" content={wide ? 'summary_large_image' : 'summary'} />
-		<link rel="icon" type="image/png" href="/fe-icon.png" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-	</head>
-	<body class="bg-offwhite text-ink font-body antialiased selection:bg-orange selection:text-white">
-		<slot />
-	</body>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Fisherman Engineering" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:alt" content="Fisherman Engineering FE Signal Halo logo" />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/fe-favicon.png" />
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        {path === '/' && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+        <title>{title}</title>
+    </head>
+    <body class="min-h-screen flex flex-col bg-offwhite text-ink font-body antialiased selection:bg-orange selection:text-ink">
+        <a href="#main-content" class="skip-link">Skip to content</a>
+        <SiteNav path={path} />
+        <main id="main-content" class="grow" tabindex="-1">
+            <slot />
+        </main>
+        <SiteFooter />
+    </body>
 </html>

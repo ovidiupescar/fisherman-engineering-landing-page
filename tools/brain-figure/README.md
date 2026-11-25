@@ -1,8 +1,8 @@
 # BRAIN figure tools
 
-The BRAIN illustration is built from plain SVG components in `src/lib/brain-scene.js` and animated
-with Motion in `src/scripts/brain-figure.js` (loaded only on `/projects/brain`). These tools help
-check it; nothing here ships with the site.
+These tools are retained for the previous BRAIN case study. The current `/projects/brain` URL
+redirects to `/projects`, so the browser fixtures require a standalone page that renders the prior
+figure. The illustration source is in `src/lib/brain-scene.js` and `src/scripts/brain-figure.js`.
 
 - `render.mjs` renders the desktop, mobile and preview layouts to `out/*.png` with headless Chrome,
   and writes the social image `public/brain/brain-og.png`.

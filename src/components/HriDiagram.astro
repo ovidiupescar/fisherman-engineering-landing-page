@@ -1,0 +1,38 @@
+<figure class="technical-grid rounded-lg bg-midnight p-4 sm:p-6 text-white">
+    <figcaption class="eyebrow text-tech/90 mb-4">Human-Robot Interface components</figcaption>
+    <div class="rounded-md border border-white/20 bg-navy px-4 py-3">
+        <p class="font-heading font-semibold">Jetson · ROS 2</p>
+        <p class="mt-1 text-sm text-tech/85">Audio, speech synthesis and conversation state</p>
+    </div>
+    <div class="diagram-branches grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="diagram-node rounded-md border border-white/20 bg-navy px-4 py-3">
+            <p class="font-heading font-semibold">ESP32-S3</p>
+            <p class="mt-1 text-sm text-tech/85">Face display via serial bridge</p>
+        </div>
+        <div class="diagram-node rounded-md border border-white/20 bg-navy px-4 py-3">
+            <p class="font-heading font-semibold">Hermes Agent</p>
+            <p class="mt-1 text-sm text-tech/85">ROS 2 adapter and integration skills</p>
+        </div>
+    </div>
+</figure>
+
+<style>
+    .diagram-branches {
+        padding-top: 1rem;
+    }
+
+    .diagram-node {
+        position: relative;
+    }
+
+    @media (min-width: 40rem) {
+        .diagram-node::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -1rem;
+            height: 1rem;
+            border-left: 1px solid var(--color-orange);
+        }
+    }
+</style>

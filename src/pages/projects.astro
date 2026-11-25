@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HriDiagram from '../components/HriDiagram.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../lib/projects';
+---
+
+<Layout
+    title="Engineering Projects | Fisherman Engineering"
+    description="Explore Human-Robot Interface, an open-source robotics stack for voice-based human-robot interaction."
+>
+    <PageIntro title="Engineering projects">
+        <p>Explore Human-Robot Interface, an open-source initiative in cognitive robotics and human-machine interaction.</p>
+    </PageIntro>
+
+    <div class="site-container section-spacing space-y-6">
+        {projects.map((project) => project.id === 'human-robot-interface' ? (
+            <ProjectCard project={project} detailed>
+                <HriDiagram slot="media" />
+            </ProjectCard>
+        ) : <ProjectCard project={project} detailed />)}
+    </div>
+</Layout>

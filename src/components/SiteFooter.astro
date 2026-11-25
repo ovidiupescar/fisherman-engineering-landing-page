@@ -1,20 +1,18 @@
 ---
-import { EMAIL } from '../lib/site';
+import { EMAIL, mailto } from '../lib/site';
 ---
 
-<footer class="bg-navy py-14 px-6">
-    <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<footer class="bg-navy text-tech">
+    <div class="site-container py-11">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
             <div>
-                <img src="/fe-wordmark.png" alt="Fisherman Engineering" class="h-6 w-auto brightness-0 invert opacity-90 mb-3" />
-                <p class="text-tech/55 text-sm font-mono">Automotive Safety · Robotics Safety · Systems Consulting</p>
+                <a href="/" aria-label="Fisherman Engineering home" class="inline-block mb-2">
+                    <img src="/fe-wordmark.webp" alt="Fisherman Engineering" width="440" height="111" class="w-44 h-auto brightness-0 invert" loading="lazy" />
+                </a>
+                <p class="text-sm text-tech/85">Applied AI, robotics and safety-critical engineering.</p>
             </div>
-            <a href={`mailto:${EMAIL}`} class="text-tech/70 text-sm hover:text-orange transition-colors break-all">
-                {EMAIL}
-            </a>
+            <a href={mailto()} class="text-sm text-tech/85 underline underline-offset-4 hover:text-white [overflow-wrap:anywhere]">{EMAIL}</a>
         </div>
-        <div class="mt-10 pt-6 border-t border-white/10 text-tech/60 text-sm">
-            &copy; {new Date().getFullYear()} Fisherman Engineering SRL.
-        </div>
+        <p class="mt-8 pt-5 border-t border-white/15 text-sm text-tech/80">&copy; {new Date().getFullYear()} Fisherman Engineering SRL.</p>
     </div>
 </footer>

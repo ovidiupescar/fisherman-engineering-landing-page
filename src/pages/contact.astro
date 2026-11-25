@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { EMAIL, mailto } from '../lib/site';
+---
+
+<Layout
+    title="Contact Fisherman Engineering"
+    description="Contact Fisherman Engineering SRL about engineering services, applied research or industrial collaboration."
+>
+    <PageIntro title="Contact Fisherman Engineering">
+        <p>Get in touch about an engineering challenge, a research idea or an opportunity to collaborate.</p>
+    </PageIntro>
+
+    <section class="site-container section-spacing">
+        <div class="max-w-2xl rounded-lg border border-border-mist bg-white p-6 sm:p-8">
+            <h2 class="section-title text-navy">Business inquiries</h2>
+            <p class="mt-4 text-steel leading-relaxed">Tell us what you’re working on and the expertise you’re looking for.</p>
+            <address class="mt-5 not-italic [overflow-wrap:anywhere]">
+                <a href={mailto()} class="text-link">{EMAIL}</a>
+            </address>
+        </div>
+    </section>
+</Layout>

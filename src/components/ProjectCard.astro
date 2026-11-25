@@ -1,0 +1,49 @@
+---
+import type { Project } from '../lib/projects';
+
+interface Props {
+    project: Project;
+    detailed?: boolean;
+}
+
+const { project, detailed = false } = Astro.props;
+const Heading = detailed ? 'h2' : 'h3';
+---
+
+<article id={detailed ? project.id : undefined} class="rounded-xl border border-border-mist bg-white p-5 sm:p-8 lg:p-10 scroll-mt-6" aria-label={project.name}>
+    <div class:list={['grid gap-8 items-center', { 'lg:grid-cols-2 lg:gap-12': Astro.slots.has('media') }]}>
+        <div>
+            <p class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-steel">
+                <span class="rounded-md bg-tech px-2.5 py-1 font-semibold text-navy">{project.status}</span>
+                <span>{project.domain}</span>
+            </p>
+            <Heading class="mb-3 font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-navy">{project.name}</Heading>
+            <p class="mb-3 font-semibold text-ink">{project.subtitle}</p>
+            <p class="max-w-prose leading-relaxed text-steel">{project.description}</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-sm text-navy" aria-label="Project topics">
+                {project.tags.map((tag) => <li class="rounded-md border border-border-mist px-2.5 py-1">{tag}</li>)}
+            </ul>
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                {project.links.map(({ label, href }) => <a href={href} class="button button-primary">{label}</a>)}
+                {!detailed && <a href={`/projects#${project.id}`} class="text-link">Project details</a>}
+            </div>
+        </div>
+        <slot name="media" />
+    </div>
+    {detailed && (
+        <section class="mt-8 border-t border-border-mist pt-7">
+            <h3 class="font-heading font-semibold text-navy text-xl mb-3">What the repository contains</h3>
+            <ul class="list-disc marker:text-[#a84400] pl-5 max-w-prose space-y-2 text-steel leading-relaxed">
+                {project.technicalDetails.map((detail) => <li>{detail}</li>)}
+            </ul>
+            {project.roadmap && project.roadmap.length > 0 && (
+                <>
+                    <h3 class="font-heading font-semibold text-navy text-xl mt-7 mb-3">Planned work</h3>
+                    <ul class="list-disc marker:text-[#a84400] pl-5 max-w-prose space-y-2 text-steel leading-relaxed">
+                        {project.roadmap.map((item) => <li>{item}</li>)}
+                    </ul>
+                </>
+            )}
+        </section>
+    )}
+</article>
