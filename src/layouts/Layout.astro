@@ -7,12 +7,20 @@ import '../styles/global.css';
 interface Props {
     title: string;
     description: string;
+    image?: string;
+    imageAlt?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+    title,
+    description,
+    image = '/fe-logo-stacked.png',
+    imageAlt = 'Fisherman Engineering FE Signal Halo logo',
+} = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonical = new URL(path, Astro.site);
-const ogImage = new URL('/fe-logo-stacked.png', Astro.site);
+const ogImage = new URL(image, Astro.site);
+const wideImage = image !== '/fe-logo-stacked.png';
 const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -37,8 +45,8 @@ const organization = {
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
-        <meta property="og:image:alt" content="Fisherman Engineering FE Signal Halo logo" />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content={wideImage ? 'summary_large_image' : 'summary'} />
         <link rel="icon" type="image/png" sizes="48x48" href="/fe-favicon.png" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,8 +1,7 @@
 # BRAIN figure tools
 
-These tools are retained for the previous BRAIN case study. The current `/projects/brain` URL
-redirects to `/projects`, so the browser fixtures require a standalone page that renders the prior
-figure. The illustration source is in `src/lib/brain-scene.js` and `src/scripts/brain-figure.js`.
+These tools render and check the BRAIN case study figure on `/projects/brain`.
+The illustration source is in `src/lib/brain-scene.js` and `src/scripts/brain-figure.js`.
 
 - `render.mjs` renders the desktop, mobile and preview layouts to `out/*.png` with headless Chrome,
   and writes the social image `public/brain/brain-og.png`.

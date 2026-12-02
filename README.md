@@ -22,6 +22,6 @@ npm run preview
 - `src/lib/site.ts` contains navigation and public contact links.
 - `src/components/ProjectCard.astro` renders project summaries and details, with optional media and roadmap content.
 - `src/styles/global.css` and `design/` provide FE Signal Halo design tokens, assets and guidelines.
-- `/projects/brain` redirects to `/projects`. The prior illustration source is retained in `src/components/brain/`, `src/lib/brain-scene.js` and `src/scripts/brain-figure.js`.
+- `/projects/brain` is the BRAIN case study. It is a direct page and is not listed on the homepage or the projects index. Illustration source is in `src/components/brain/`, `src/lib/brain-scene.js` and `src/scripts/brain-figure.js`.
 
 Copyright Fisherman Engineering SRL.
